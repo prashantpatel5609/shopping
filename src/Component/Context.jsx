@@ -1,0 +1,33 @@
+import React, { useState, useEffect } from 'react'
+
+import { createContext } from "react";
+import axios from './axios';
+export const ProductContext = createContext()
+const Context = (props) => {
+
+     const [products, setProducts] = useState([]);
+
+    const getProducts = async ()=>{
+
+        try{
+            const { data } = await axios ("/products");
+            
+           setProducts(data);
+           
+        }
+        catch(err){
+            console.log(err)
+        }
+    };
+    useEffect(()=>{
+        getProducts();
+    },[])
+
+  return (
+    <ProductContext.Provider value={[products, setProducts]}>
+      {props.children}
+    </ProductContext.Provider>
+  )
+}
+
+export default Context
